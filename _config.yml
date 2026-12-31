@@ -9,4 +9,4 @@ paginate: 10
 
 plugins: [jekyll-paginate]
 theme: null
-exclude: ['README.md', 'Gemfile.lock', 'Gemfile', 'Rakefile', 'scripts', 'package.json', 'package-lock.json', 'node_modules', 'tests', 'playwright.config.mjs', 'test-results', 'playwright-report']
+exclude: ['README.md', 'Gemfile.lock', 'Gemfile', 'Rakefile', 'scripts', 'package.json', 'package-lock.json', 'node_modules', 'tests', 'playwright.config.mjs', 'test-results', 'playwright-report', 'vendor', '.bundle', '.jekyll-cache', '.sass-cache']
