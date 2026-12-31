@@ -1,1 +1,2 @@
 rss-aggregator @ git+https://github.com/dyne/rss-aggregator.git@27d7ad2df8e4fb23df245dd06d5db0eb3fc42c55
+sgmllib3k
