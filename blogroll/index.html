@@ -1,0 +1,127 @@
+---
+layout: default
+title: Blogroll
+subtitle: Recent posts from RSS feeds I read around the web.
+blogroll_defaults:
+  show_blurb: true
+  show_source: true
+  show_date: true
+  show_author: false
+  show_tags: false
+  compact: false
+---
+{% assign blogroll = site.data.blogroll %}
+{% assign feed_count = blogroll.feeds | size %}
+{% assign item_count = blogroll.items | size %}
+{% assign d = page.blogroll_defaults %}
+
+<div class="blogroll-page" id="blogroll-page">
+  <header class="blogroll-header">
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}
+      <p class="blogroll-subtitle">{{ page.subtitle }}</p>
+    {% endif %}
+    <p class="blogroll-note">
+      These are external links and excerpts pulled automatically from the feeds in
+      <a href="/blogroll.opml">blogroll.opml</a>
+      (<a href="/blogroll-feed.xml">combined RSS</a>).{% if blogroll.updated_display %} Last updated <time datetime="{{ blogroll.updated_at | escape }}">{{ blogroll.updated_display | escape }}</time>.{% endif %}
+    </p>
+  </header>
+
+  <details class="blogroll-controls">
+    <summary>Display options</summary>
+    <div class="blogroll-controls-body">
+      <div class="blogroll-toggles">
+        <label class="blogroll-switch-label">
+          <input type="checkbox" switch id="opt-blurb"{% if d.show_blurb %} checked{% endif %} />
+          <span>Show blurb / excerpt</span>
+        </label>
+        <label class="blogroll-switch-label">
+          <input type="checkbox" switch id="opt-source"{% if d.show_source %} checked{% endif %} />
+          <span>Show source site</span>
+        </label>
+        <label class="blogroll-switch-label">
+          <input type="checkbox" switch id="opt-date"{% if d.show_date %} checked{% endif %} />
+          <span>Show date</span>
+        </label>
+        <label class="blogroll-switch-label">
+          <input type="checkbox" switch id="opt-author"{% if d.show_author %} checked{% endif %} />
+          <span>Show author</span>
+        </label>
+        <label class="blogroll-switch-label">
+          <input type="checkbox" switch id="opt-tags"{% if d.show_tags %} checked{% endif %} />
+          <span>Show tags</span>
+        </label>
+        <label class="blogroll-switch-label">
+          <input type="checkbox" switch id="opt-compact"{% if d.compact %} checked{% endif %} />
+          <span>Compact titles-only view</span>
+        </label>
+      </div>
+
+      <div class="blogroll-filter-row">
+        <label class="blogroll-filter-label" for="blogroll-filter">Filter by feed</label>
+        <select id="blogroll-filter">
+          <option value="">All feeds ({{ feed_count }})</option>
+          {% for feed in blogroll.feeds %}
+            <option value="{{ feed.slug | escape }}">{{ feed.title | escape }}</option>
+          {% endfor %}
+        </select>
+        <button type="button" id="blogroll-reset" class="blogroll-reset">Reset defaults</button>
+      </div>
+    </div>
+  </details>
+
+  <p class="blogroll-status" id="blogroll-status" aria-live="polite" data-total-feeds="{{ feed_count }}">
+    {% if item_count > 0 %}
+      Showing {{ item_count }} external {% if item_count == 1 %}post{% else %}posts{% endif %} from {{ feed_count }} {% if feed_count == 1 %}feed{% else %}feeds{% endif %}.
+    {% else %}
+      No feed items cached yet.
+    {% endif %}
+  </p>
+
+  <section class="blogroll-stream" aria-label="Recent external posts">
+    {% if item_count > 0 %}
+      {% for item in blogroll.items %}
+        <article class="blogroll-item" data-source="{{ item.source_slug | escape }}">
+          <h2 class="blogroll-item-title">
+            <a href="{{ item.url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}<span class="blogroll-ext-icon" aria-hidden="true">↗</span><span class="visually-hidden"> (external link)</span></a>
+            {% if item.domain and item.domain != "" %}
+              <span class="blogroll-domain">{{ item.domain | escape }}</span>
+            {% endif %}
+          </h2>
+          <p class="blogroll-meta">
+            <span class="blogroll-source">External post from <a href="{{ item.source_url | escape }}" target="_blank" rel="noopener noreferrer">{{ item.source_title | escape }}<span aria-hidden="true"> ↗</span><span class="visually-hidden"> (external site)</span></a></span>{% if item.author and item.author != "" %}<span class="blogroll-author"> by {{ item.author | escape }}</span>{% endif %}{% if item.date_display and item.date_display != "" %}<span class="blogroll-date"><time datetime="{{ item.date | escape }}">{{ item.date_display | escape }}</time></span>{% endif %}
+          </p>
+          {% if item.blurb and item.blurb != "" %}
+            <p class="blogroll-blurb">{{ item.blurb | escape }}</p>
+          {% endif %}
+          {% if item.tags and item.tags.size > 0 %}
+            <ul class="blogroll-tags" aria-label="Tags">
+              {% for tag in item.tags %}
+                <li>{{ tag | escape }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </article>
+      {% endfor %}
+    {% else %}
+      <p class="blogroll-empty">No external posts have been fetched yet. Check back after the next feed refresh or browse the subscribed feeds below.</p>
+    {% endif %}
+  </section>
+
+  {% if feed_count > 0 %}
+    <details class="blogroll-feeds" open>
+      <summary>Subscribed feeds ({{ feed_count }})</summary>
+      <ul class="blogroll-feed-list">
+        {% for feed in blogroll.feeds %}
+          <li class="h-card">
+            <a class="u-url p-name" href="{{ feed.html_url | escape }}" target="_blank" rel="noopener noreferrer">{{ feed.title | escape }}<span aria-hidden="true"> ↗</span><span class="visually-hidden"> (external site)</span></a>
+            <span class="blogroll-feed-rss">[<a href="{{ feed.xml_url | escape }}" target="_blank" rel="noopener noreferrer">RSS</a>]</span>{% if feed.description and feed.description != "" %}<span class="blogroll-feed-desc"> — {{ feed.description | escape }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endif %}
+</div>
+
+<script src="/assets/js/blogroll.js" defer></script>

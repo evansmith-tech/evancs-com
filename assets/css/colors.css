@@ -1,0 +1,206 @@
+:root {
+	color-scheme: light;
+
+	--solar-bg-light: #fdf6e3;
+	--solar-bg-dark: #002a35;
+	--solar-bg-highlight-light: #eee8d5;
+	--solar-bg-highlight-dark: #073642;
+	--solar-text-light: #839496;
+	--solar-text-dark: #839496;
+	--solar-accent: #2aa198;
+	--solar-heading: #cb4b16;
+	--solar-code-text-light: #657b83;
+	--solar-code-text-dark: #93a1a1;
+	--solar-code-border-light: #d6ceb6;
+	--solar-code-border-dark: #2d6472;
+
+	--color-bg: light-dark(var(--solar-bg-light), var(--solar-bg-dark));
+	--color-bg-highlight: light-dark(var(--solar-bg-highlight-light), var(--solar-bg-highlight-dark));
+	--color-text: light-dark(var(--solar-text-light), var(--solar-text-dark));
+	--color-code-text: light-dark(var(--solar-code-text-light), var(--solar-code-text-dark));
+	--color-code-border: light-dark(var(--solar-code-border-light), var(--solar-code-border-dark));
+
+	--cursor-default: url("/assets/cursors/coffee-cup.svg") 5 12, auto;
+	--cursor-pointer: url("/assets/cursors/coffee-cup.svg") 5 12, pointer;
+}
+
+:root[data-theme="dark"] {
+	--cursor-default: url("/assets/cursors/howling-wolf.svg") 5 5, auto;
+	--cursor-pointer: url("/assets/cursors/howling-wolf.svg") 5 5, pointer;
+}
+
+:root,
+:root * {
+	cursor: var(--cursor-default, auto);
+}
+
+:root a,
+:root button,
+:root input,
+:root select,
+:root label,
+:root summary,
+:root a *,
+:root button *,
+:root summary * {
+	cursor: var(--cursor-pointer, pointer);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+	color-scheme: dark;
+}
+
+html, body {
+	background-color: var(--color-bg);
+	color: var(--color-text);
+}
+
+a, a:visited, a:active {
+	color: var(--solar-accent);
+	border-color: var(--color-bg-highlight);
+}
+
+a:hover {
+	background-color: var(--color-bg-highlight);
+	border-color: var(--color-bg-highlight);
+	color: var(--solar-accent);
+}
+
+h1, h2, h3 {
+	color: var(--solar-heading);
+}
+
+h1 a, h1 a:visited, h1 a:active {
+	color: var(--solar-heading);
+}
+
+h1 a:hover, #header .theme-toggle:hover {
+	background-color: var(--color-bg-highlight);
+	border-color: var(--color-bg-highlight);
+	color: var(--solar-heading);
+}
+
+#header .theme-toggle:focus-visible {
+	outline: 2px solid var(--solar-accent);
+	outline-offset: 2px;
+}
+
+article h1 a.anchor {
+	color: var(--solar-accent);
+}
+
+blockquote {
+	border-color: var(--solar-heading);
+}
+
+#sidebar a:hover {
+	color: var(--solar-accent);
+	background-color: var(--color-bg-highlight);
+}
+
+#footer {
+	border-color: var(--color-bg-highlight);
+}
+
+
+
+/*** Theme Visibility Helpers ***/
+:root[data-theme="dark"] .if-light,
+:root[data-theme="disco"] .if-light {
+	display: none;
+}
+:root:not([data-theme="dark"]) .if-dark {
+	display: none;
+}
+:root:not([data-theme="disco"]) .if-disco {
+	display: none;
+}
+
+
+
+/*** Pygments ***/
+.highlight {
+	background-color: var(--color-bg-highlight);
+	color: var(--color-code-text);
+	border: 1px solid var(--color-code-border);
+	border-radius: 3px 3px 3px 3px;
+	overflow: auto;
+	padding: 6px 10px;
+}
+.highlight .c { color: #586e75; }
+.highlight .cm { color: #586e75; }
+.highlight .cp { color: light-dark(#859900, #586e75); }
+.highlight .c1 { color: #586e75; }
+.highlight .cs { color: light-dark(#859900, #586e75); }
+.highlight .err { color: light-dark(#93a1a1, #dc322f); background: none; }
+.highlight .g { color: #93a1a1; }
+.highlight .k { color: light-dark(#859900, #cb4b16); }
+.highlight .l { color: #93a1a1; }
+.highlight .n { color: light-dark(#93a1a1, #268bd2); }
+.highlight .o { color: light-dark(#859900, #93a1a1); }
+.highlight .x { color: light-dark(#cb4b16, #93a1a1); }
+.highlight .p { color: #93a1a1; }
+.highlight .ow { color: light-dark(#859900, #2aa198); }
+.highlight .gd { color: light-dark(#2aa198, #93a1a1); background-color: light-dark(transparent, #372c34); display: inline-block; }
+.highlight .gd .x { color: light-dark(#cb4b16, #93a1a1); background-color: light-dark(transparent, #4d2d33); display: inline-block; }
+.highlight .ge { color: #93a1a1; font-style: italic; }
+.highlight .gr { color: light-dark(#dc322f, #aa0000); }
+.highlight .gh { color: light-dark(#cb4b16, #586e75); }
+.highlight .gi { color: light-dark(#859900, #93a1a1); background-color: light-dark(transparent, #1a412b); display: inline-block; }
+.highlight .gi .x { color: light-dark(#cb4b16, #93a1a1); background-color: light-dark(transparent, #355720); display: inline-block; }
+.highlight .go { color: light-dark(#93a1a1, #888888); }
+.highlight .gp { color: light-dark(#93a1a1, #555555); }
+.highlight .gs { color: #93a1a1; font-weight: bold; }
+.highlight .gu { color: light-dark(#cb4b16, #6c71c4); }
+.highlight .gt { color: light-dark(#93a1a1, #aa0000); }
+.highlight .kc { color: light-dark(#cb4b16, #859900); }
+.highlight .kd { color: #268bd2; }
+.highlight .kn { color: light-dark(#859900, #93a1a1); }
+.highlight .kp { color: light-dark(#859900, #cb4b16); }
+.highlight .kr { color: light-dark(#268bd2, #d33682); }
+.highlight .kt { color: light-dark(#dc322f, #2aa198); }
+.highlight .ld { color: #93a1a1; }
+.highlight .m { color: #2aa198; }
+.highlight .mf { color: #2aa198; }
+.highlight .mh { color: #2aa198; }
+.highlight .mi { color: #2aa198; }
+.highlight .mo { color: light-dark(#2aa198, #009999); }
+.highlight .s { color: #2aa198; }
+.highlight .sb { color: light-dark(#586e75, #d14); }
+.highlight .sc { color: light-dark(#2aa198, #d14); }
+.highlight .sd { color: light-dark(#93a1a1, #2aa198); }
+.highlight .s2 { color: #2aa198; }
+.highlight .se { color: light-dark(#cb4b16, #dc322f); }
+.highlight .sh { color: light-dark(#93a1a1, #d14); }
+.highlight .si { color: light-dark(#2aa198, #268bd2); }
+.highlight .sx { color: light-dark(#2aa198, #d14); }
+.highlight .sr { color: light-dark(#dc322f, #2aa198); }
+.highlight .s1 { color: #2aa198; }
+.highlight .ss { color: light-dark(#2aa198, #990073); }
+.highlight .il { color: light-dark(#2aa198, #009999); }
+.highlight .na { color: light-dark(#93a1a1, #268bd2); }
+.highlight .nb { color: light-dark(#b58900, #859900); }
+.highlight .nc { color: light-dark(#268bd2, #d33682); }
+.highlight .no { color: light-dark(#cb4b16, #b58900); }
+.highlight .nd { color: light-dark(#268bd2, #93a1a1); }
+.highlight .ni { color: light-dark(#cb4b16, #800080); }
+.highlight .ne { color: light-dark(#cb4b16, #268bd2); }
+.highlight .nf { color: #268bd2; }
+.highlight .nl { color: light-dark(#93a1a1, #859900); }
+.highlight .nn { color: light-dark(#93a1a1, #b58900); }
+.highlight .nx { color: light-dark(#93a1a1, #b58900); }
+.highlight .py { color: #93a1a1; }
+.highlight .nt { color: #268bd2; }
+.highlight .nv { color: #268bd2; }
+.highlight .bp { color: light-dark(#268bd2, #999999); }
+.highlight .vc { color: light-dark(#268bd2, #008080); }
+.highlight .vg { color: #268bd2; }
+.highlight .vi { color: #268bd2; }
+.highlight .w { color: light-dark(#93a1a1, #bbbbbb); }
+.highlight div .gd,
+.highlight div .gd .x,
+.highlight div .gi,
+.highlight div .gi .x {
+	display: inline-block;
+	width: 100%;
+}

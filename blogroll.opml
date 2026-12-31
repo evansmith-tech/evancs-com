@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+  <head>
+    <title>Storage and Stuff — Blogroll</title>
+    <ownerName>Evan Smith</ownerName>
+    <docs>https://opml.org/spec2.opml</docs>
+  </head>
+  <body>
+    <outline type="rss" text="Sebastian Aaltonen" title="Sebastian Aaltonen" xmlUrl="https://sebastianaaltonen.com/feed.xml" htmlUrl="https://www.sebastianaaltonen.com/" description="Graphics programming, GPUs, and low-level systems." />
+    <outline type="rss" text="Amy Tobey (tobert)" title="Amy Tobey (tobert)" xmlUrl="https://tobert.github.io/rss.xml" htmlUrl="https://tobert.github.io/" description="Systems, storage benchmarking (FIO), and infrastructure notes." />
+    <outline type="rss" text="Pure Storage / Everpure Blog" title="Pure Storage / Everpure Blog" xmlUrl="https://blog.everpuredata.com/feed/" htmlUrl="https://blog.everpuredata.com/" description="Enterprise storage engineering and Linux I/O deep dives." />
+    <outline type="rss" text="NVIDIA Technical Blog" title="NVIDIA Technical Blog" xmlUrl="https://developer.nvidia.com/blog/feed/" htmlUrl="https://developer.nvidia.com/blog/" description="GPU architecture, AI systems, and high-throughput storage." />
+  </body>
+</opml>

@@ -1,0 +1,164 @@
+---
+layout: default
+title: Credits
+---
+
+<div class="credits-page">
+  <div class="credits-header">
+    <h1>Credits</h1>
+    <div id="credits-controls" class="credits-controls" hidden>
+      <button type="button" id="credits-pause" class="credits-btn">Pause</button>
+      <button type="button" id="credits-view-toggle" class="credits-btn">Static view</button>
+    </div>
+  </div>
+
+  {% capture credits_roll %}
+  <div class="credits-title-card">
+    <div class="credits-movie-title">Storage and Stuff</div>
+    <div class="credits-movie-subtitle">A Blog by Evan Smith</div>
+  </div>
+
+  <div class="credits-section credits-lead">
+    <h2 class="credits-section-title">Featured</h2>
+    <dl class="credits-list">
+      <div class="credits-entry">
+        <dt>Created, Written &amp; Assembled By</dt>
+        <dd>Evan Smith</dd>
+      </div>
+      <div class="credits-entry">
+        <dt>Curator &amp; Editor</dt>
+        <dd>Evan Smith</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="credits-section">
+    <h2 class="credits-section-title">Theme &amp; Design</h2>
+    <dl class="credits-list">
+      <div class="credits-entry">
+        <dt>Solar Jekyll Theme</dt>
+        <dd>
+          <a href="https://github.com/redwallhp/solar-theme-jekyll" target="_blank" rel="noopener noreferrer">Matt Harzewski</a>
+          <span class="credits-note">solar-theme-jekyll</span>
+        </dd>
+      </div>
+      <div class="credits-entry">
+        <dt>Solarized Color Palette</dt>
+        <dd>
+          <a href="https://ethanschoonover.com/solarized/" target="_blank" rel="noopener noreferrer">Ethan Schoonover</a>
+        </dd>
+      </div>
+      <div class="credits-entry">
+        <dt>Custom Cursors &amp; Theme Icons</dt>
+        <dd>
+          Original SVGs
+          <span class="credits-note">Crafted for Storage and Stuff</span>
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="credits-section">
+    <h2 class="credits-section-title">Iconography</h2>
+    <dl class="credits-list">
+      <div class="credits-entry">
+        <dt>Anchor Glyph (solarthemeicons)</dt>
+        <dd>
+          <a href="https://fontawesome.com/" target="_blank" rel="noopener noreferrer">Font Awesome</a>
+        </dd>
+      </div>
+      <div class="credits-entry">
+        <dt>Sun Glyph (solarthemeicons)</dt>
+        <dd>
+          <a href="https://www.alessioatzeni.com/meteocons/" target="_blank" rel="noopener noreferrer">Meteocons</a>
+          <span class="credits-note">by Alessio Atzeni</span>
+        </dd>
+      </div>
+      <div class="credits-entry">
+        <dt>Icon Font Packaging</dt>
+        <dd>
+          <a href="https://fontello.com/" target="_blank" rel="noopener noreferrer">Fontello</a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="credits-section">
+    <h2 class="credits-section-title">Technology &amp; Libraries</h2>
+    <dl class="credits-list">
+      <div class="credits-entry">
+        <dt>Static Site Generator</dt>
+        <dd>
+          <a href="https://jekyllrb.com/" target="_blank" rel="noopener noreferrer">Jekyll</a>
+          <span class="credits-note">&amp; jekyll-paginate</span>
+        </dd>
+      </div>
+      <div class="credits-entry">
+        <dt>Mobile Navigation</dt>
+        <dd>
+          <a href="https://jquery.com/" target="_blank" rel="noopener noreferrer">jQuery</a>
+          <span class="credits-note">&amp; jQuery MobileMenu</span>
+        </dd>
+      </div>
+      <div class="credits-entry">
+        <dt>HLS Audio Streaming</dt>
+        <dd>
+          <a href="https://github.com/video-dev/hls.js/" target="_blank" rel="noopener noreferrer">hls.js</a>
+          <span class="credits-note">via jsDelivr</span>
+        </dd>
+      </div>
+      <div class="credits-entry">
+        <dt>Radio Directory API</dt>
+        <dd>
+          <a href="https://www.radio-browser.info/" target="_blank" rel="noopener noreferrer">Radio Browser</a>
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="credits-section">
+    <h2 class="credits-section-title">Disco Mode Radio</h2>
+    <dl class="credits-list">
+      <div class="credits-entry">
+        <dt>The Hits</dt>
+        <dd>Pulse 102.7 FM</dd>
+      </div>
+      <div class="credits-entry">
+        <dt>Retro &amp; Vintage</dt>
+        <dd>MEGATON CAFE RADIO</dd>
+      </div>
+      <div class="credits-entry">
+        <dt>1940s Radio</dt>
+        <dd>1940s Radio HS - Pumpkin FM</dd>
+      </div>
+      <div class="credits-entry">
+        <dt>Nostalgia</dt>
+        <dd>Pal Nostalji</dd>
+      </div>
+      <div class="credits-entry">
+        <dt>House Band</dt>
+        <dd>
+          Synth Disco FM
+          <span class="credits-note">Web Audio API</span>
+        </dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="credits-closing">
+    <p class="credits-thanks">Thank You for Reading</p>
+    <p class="credits-stars" aria-hidden="true">&#9733; &#9733; &#9733;</p>
+  </div>
+  {% endcapture %}
+
+  <section id="credits-stage" class="credits-stage" aria-label="Site credits">
+    <div class="credits-viewport">
+      <div class="credits-reel">
+        <div class="credits-roll">{{ credits_roll }}</div>
+        <div class="credits-roll credits-roll--clone" aria-hidden="true">{{ credits_roll | replace: '<a ', '<a tabindex="-1" ' }}</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="/assets/js/credits.js" defer></script>

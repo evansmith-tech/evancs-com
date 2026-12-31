@@ -1,26 +1,43 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 
   <meta charset="UTF-8">
-  <title>{{ page.title }}</title>
+  <title>{% if page.title %}Evancs — {{ page.title | escape }}{% else %}Evancs{% endif %}</title>
   <meta name="viewport" content="width=device-width">
+  <meta name="color-scheme" content="light">
+  <script>
+    try {
+      var saved = localStorage.getItem("color-scheme");
+      if (saved === "dark" || saved === "disco") {
+        document.querySelector('meta[name="color-scheme"]').content = "dark";
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch (e) {}
+  </script>
 
   <!--[if lt IE 9]>
     <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
   <![endif]-->
 
   <link href="/assets/css/style.css" rel="stylesheet" />
-  <link href="/assets/css/colors-light.css" rel="stylesheet" />
+  <link href="/assets/css/colors.css" rel="stylesheet" />
+  <link href="/assets/css/disco.css" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title | default: site.name }}" href="/feed.xml" />
+  <link rel="blogroll" type="text/x-opml" title="{{ site.title | default: site.name }} Blogroll" href="/blogroll.opml" />
 
 </head>
 
 <body>
 
+  <button type="button" id="shortcuts-a11y-toggle" class="shortcuts-a11y-toggle visually-hidden">Disable keyboard shortcuts</button>
+  <div id="a11y-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
+  <div class="disco-backdrop" aria-hidden="true"><div class="disco-beam disco-beam-a"></div><div class="disco-beam disco-beam-b"></div><div class="disco-dots"></div></div>
 
   <header id="header">
-    <h1><a href="/"><i class="icon-sun"></i> {{ site.name }}</a></h1>
+    <h1><button type="button" id="theme-toggle" class="theme-toggle"><span class="if-light"><i class="icon-sun" aria-hidden="true"></i><span class="visually-hidden">Switch to dark mode</span></span><span class="if-dark"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.45 12.94A9.5 9.5 0 1 1 11.06 2.55a7.5 7.5 0 1 0 10.39 10.39z"/></svg><span class="visually-hidden">Switch to disco mode</span></span><span class="if-disco"><svg class="icon-disco" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="disco-ball-clip"><circle cx="12" cy="13.5" r="8.5"/></clipPath></defs><line x1="12" y1="0.8" x2="12" y2="5" stroke="#c8bfff" stroke-width="1.4" stroke-linecap="round"/><circle cx="12" cy="13.5" r="8.5" fill="#2a1554" stroke="#e4dcff" stroke-width="1.1"/><g clip-path="url(#disco-ball-clip)"><rect x="3.5" y="5" width="4.2" height="4.2" fill="#ff4fd8" opacity="0.85"/><rect x="7.8" y="5" width="4.2" height="4.2" fill="#e8e2ff" opacity="0.95"/><rect x="12.1" y="5" width="4.2" height="4.2" fill="#38f6ff" opacity="0.85"/><rect x="16.4" y="5" width="4.2" height="4.2" fill="#8d5cff" opacity="0.8"/><rect x="3.5" y="9.3" width="4.2" height="4.2" fill="#38f6ff" opacity="0.75"/><rect x="7.8" y="9.3" width="4.2" height="4.2" fill="#ffffff" opacity="0.95"/><rect x="12.1" y="9.3" width="4.2" height="4.2" fill="#ff7ae2" opacity="0.88"/><rect x="16.4" y="9.3" width="4.2" height="4.2" fill="#c4b5ff" opacity="0.85"/><rect x="3.5" y="13.6" width="4.2" height="4.2" fill="#9b42ff" opacity="0.8"/><rect x="7.8" y="13.6" width="4.2" height="4.2" fill="#38f6ff" opacity="0.85"/><rect x="12.1" y="13.6" width="4.2" height="4.2" fill="#ffd166" opacity="0.82"/><rect x="16.4" y="13.6" width="4.2" height="4.2" fill="#ff4fd8" opacity="0.78"/><rect x="3.5" y="17.9" width="4.2" height="4.2" fill="#d9d0ff" opacity="0.75"/><rect x="7.8" y="17.9" width="4.2" height="4.2" fill="#9b42ff" opacity="0.85"/><rect x="12.1" y="17.9" width="4.2" height="4.2" fill="#38f6ff" opacity="0.7"/><rect x="16.4" y="17.9" width="4.2" height="4.2" fill="#e8e2ff" opacity="0.8"/><ellipse cx="12" cy="13.5" rx="8.5" ry="3.2" fill="none" stroke="#180a36" stroke-width="0.6" opacity="0.65"/><ellipse cx="12" cy="13.5" rx="4.2" ry="8.5" fill="none" stroke="#180a36" stroke-width="0.6" opacity="0.65"/><line x1="3.5" y1="13.5" x2="20.5" y2="13.5" stroke="#180a36" stroke-width="0.6" opacity="0.65"/><line x1="12" y1="5" x2="12" y2="22" stroke="#180a36" stroke-width="0.6" opacity="0.65"/></g><circle cx="12" cy="13.5" r="8.5" fill="none" stroke="#f0ebff" stroke-width="0.9"/><path class="disco-sparkle disco-sparkle-a" fill="#38f6ff" d="M3 4l.6 1.5L5 6l-1.4.5L3 8l-.6-1.5L1 6l1.4-.5z"/><path class="disco-sparkle disco-sparkle-b" fill="#ff4fd8" d="M21 5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z"/></svg><span class="visually-hidden">Switch to light mode</span></span></button><a href="/">{{ site.name }}</a></h1>
     <p>{{ site.description }}</p>
   </header>
 
@@ -36,9 +53,12 @@
           <li><a href="/">Home</a></li>
           <!-- <li><a href="/archives">Archive</a></li> -->
           <li><a href="/reposts">Reading List</a></li>
+          <li><a href="/blogroll">Blogroll</a></li>
+          <li><a href="/paper-of-the-week-club">Paper of the Week Club</a></li>
+          <li><a href="/and-stuff">and stuff</a></li>
           <li><a href="/about">About</a></li>
           <!-- <li><a href="http://twitter.com/redwall_hp">Twitter</a></li> -->
-          <!-- <li><a href="/feed.xml">RSS Feed</a></li> -->
+          <li><a href="/feed.xml">RSS Feed</a></li>
         </ul>
       </nav>
     </div>
@@ -56,12 +76,85 @@
 
 
   <footer id="footer">
-    <p class="copyright">Copyright &copy; {{ site.time | date: '%Y' }} {{ site.name }}.  </p>
-    <!-- Powered by <a href="http://jekyllrb.com">Jekyll</a>, color pallet is solarized light, by <a href="http://www.webmaster-source.com">Matt Harzewski</a></p> -->
+    <p class="copyright">Copyright &copy; 2025-{{ site.time | date: '%Y' }} EvanCS {{ site.name }}. &middot; <a href="/credits/">Credits</a></p>
   </footer>
 
 
 
+  <aside id="disco-player" class="disco-player" aria-label="Disco music player" data-playing="false" data-station-type="stream" hidden>
+    <div class="disco-player-header">
+      <div class="disco-badge" aria-hidden="true">🍹</div>
+      <div class="disco-track-meta">
+        <div id="disco-track-title" class="disco-track-title">Pulse 102.7 FM (The Hits)</div>
+        <div id="disco-track-status" class="disco-track-status" aria-live="polite">Press play for disco</div>
+      </div>
+      <button type="button" id="disco-exit" class="disco-exit" aria-label="Exit disco mode">&times;</button>
+    </div>
+    <div class="disco-viz" aria-hidden="true">
+      <span class="disco-viz-bar"></span>
+      <span class="disco-viz-bar"></span>
+      <span class="disco-viz-bar"></span>
+      <span class="disco-viz-bar"></span>
+      <span class="disco-viz-bar"></span>
+      <span class="disco-viz-bar"></span>
+      <span class="disco-viz-bar"></span>
+      <span class="disco-viz-bar"></span>
+    </div>
+    <div class="disco-controls">
+      <div class="disco-transport">
+        <button type="button" id="disco-prev" class="disco-btn" aria-label="Previous station">⏮</button>
+        <button type="button" id="disco-play" class="disco-btn disco-btn-play" aria-label="Play music">▶</button>
+        <button type="button" id="disco-next" class="disco-btn" aria-label="Next station">⏭</button>
+      </div>
+      <div class="disco-volume">
+        <button type="button" id="disco-mute" class="disco-mute" aria-label="Mute" aria-pressed="false">🔊</button>
+        <label class="visually-hidden" for="disco-volume">Volume</label>
+        <input type="range" id="disco-volume" min="0" max="1" step="0.01" value="0.35">
+      </div>
+    </div>
+  </aside>
+
+  <dialog id="shortcuts-dialog" class="shortcuts-dialog" closedby="any" aria-labelledby="shortcuts-dialog-title">
+    <div class="shortcuts-dialog-header">
+      <h1 id="shortcuts-dialog-title">Keyboard Shortcuts</h1>
+      <form method="dialog">
+        <button type="submit" class="shortcuts-close" aria-label="Close keyboard shortcuts" autofocus>&times;</button>
+      </form>
+    </div>
+    <label class="shortcuts-toggle-row" for="shortcuts-enabled-checkbox">
+      <input type="checkbox" id="shortcuts-enabled-checkbox" checked>
+      <span>Enable single-key keyboard shortcuts</span>
+    </label>
+    <div class="shortcuts-grid">
+      <section>
+        <h2>Navigation</h2>
+        <dl class="shortcuts-list">
+          <div><dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>Scroll down / up (hold for smooth scroll)</dd></div>
+          <div><dt><kbd>d</kbd> / <kbd>u</kbd></dt><dd>Half-page down / up</dd></div>
+          <div><dt><kbd>gg</kbd> / <kbd>G</kbd></dt><dd>Top / bottom of page</dd></div>
+          <div><dt><kbd>g</kbd> <kbd>h</kbd></dt><dd>Go to Home</dd></div>
+          <div><dt><kbd>H</kbd> / <kbd>L</kbd></dt><dd>Browser back / forward</dd></div>
+          <div><dt><kbd>1</kbd>–<kbd>5</kbd></dt><dd>Jump to sidebar links</dd></div>
+        </dl>
+      </section>
+      <section>
+        <h2>Theme &amp; Disco</h2>
+        <dl class="shortcuts-list">
+          <div><dt><kbd>t</kbd></dt><dd>Cycle Light / Dark / Disco</dd></div>
+          <div><dt><kbd>m</kbd> / <kbd>Space</kbd></dt><dd>Play / pause (Disco Mode)</dd></div>
+          <div><dt><kbd>n</kbd> / <kbd>]</kbd></dt><dd>Next station (Disco Mode)</dd></div>
+          <div><dt><kbd>p</kbd> / <kbd>[</kbd></dt><dd>Previous station (Disco Mode)</dd></div>
+          <div><dt><kbd>Esc</kbd></dt><dd>Exit Disco Mode</dd></div>
+          <div><dt><kbd>?</kbd></dt><dd>Toggle this help dialog</dd></div>
+        </dl>
+      </section>
+    </div>
+  </dialog>
+
+  <script src="/assets/js/disco-player.js" defer></script>
+  <script src="/assets/js/theme-toggle.js" defer></script>
+  <script src="/assets/js/keybindings.js" defer></script>
+  <script src="/assets/js/soft-nav.js" defer></script>
   <script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.min.js"></script>
   <script src="/assets/js/jquery.mobilemenu.min.js"></script>
 

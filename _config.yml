@@ -1,9 +1,11 @@
 name: Storage and Stuff
+title: Storage and Stuff
 url: https://evancs.com
-description: Blogs and reposts about computer storage, programming, and other topics.
+description: Human Written Blogs and (possibly ai-assisted) reposts about computer storage, programming, and other topics.
 
 permalink: /:year/:month/:day/:title/
 paginate: 10
 
-gems: [jekyll-paginate]
-exclude: ['README.md', 'Gemfile.lock', 'Gemfile', 'Rakefile']
+plugins: [jekyll-paginate]
+theme: null
+exclude: ['README.md', 'Gemfile.lock', 'Gemfile', 'Rakefile', 'scripts', 'package.json', 'package-lock.json', 'node_modules', 'tests', 'playwright.config.mjs', 'test-results', 'playwright-report']

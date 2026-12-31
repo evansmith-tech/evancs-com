@@ -1,0 +1,296 @@
+{
+  "updated_at": "2026-12-30T03:39:45Z",
+  "updated_display": "Dec 30, 2026",
+  "feeds": [
+    {
+      "title": "Sebastian Aaltonen",
+      "slug": "sebastian-aaltonen",
+      "xml_url": "https://sebastianaaltonen.com/feed.xml",
+      "html_url": "https://www.sebastianaaltonen.com/",
+      "description": "Graphics programming, GPUs, and low-level systems."
+    },
+    {
+      "title": "Amy Tobey (tobert)",
+      "slug": "amy-tobey-tobert",
+      "xml_url": "https://tobert.github.io/rss.xml",
+      "html_url": "https://tobert.github.io/",
+      "description": "Systems, storage benchmarking (FIO), and infrastructure notes."
+    },
+    {
+      "title": "Pure Storage / Everpure Blog",
+      "slug": "pure-storage-everpure-blog",
+      "xml_url": "https://blog.everpuredata.com/feed/",
+      "html_url": "https://blog.everpuredata.com/",
+      "description": "Enterprise storage engineering and Linux I/O deep dives."
+    },
+    {
+      "title": "NVIDIA Technical Blog",
+      "slug": "nvidia-technical-blog",
+      "xml_url": "https://developer.nvidia.com/blog/feed/",
+      "html_url": "https://developer.nvidia.com/blog/",
+      "description": "GPU architecture, AI systems, and high-throughput storage."
+    }
+  ],
+  "items": [
+    {
+      "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+      "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+      "domain": "developer.nvidia.com",
+      "source_title": "NVIDIA Technical Blog",
+      "source_url": "https://developer.nvidia.com/blog/",
+      "source_slug": "nvidia-technical-blog",
+      "date": "2026-12-18",
+      "date_display": "Dec 18, 2026",
+      "blurb": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on...",
+      "tags": [
+        "Agentic AI / Generative AI",
+        "Data Center / Cloud",
+        "Developer Tools & Techniques",
+        "AI Agent"
+      ],
+      "author": "Alec Flowers"
+    },
+    {
+      "title": "Fine-Tune NVIDIA Nemotron 3.5 Decision with PyTorch",
+      "url": "https://developer.nvidia.com/blog/fine-tune-nvidia-nemotron-3-5-decision-with-pytorch/",
+      "domain": "developer.nvidia.com",
+      "source_title": "NVIDIA Technical Blog",
+      "source_url": "https://developer.nvidia.com/blog/",
+      "source_slug": "nvidia-technical-blog",
+      "date": "2026-12-17",
+      "date_display": "Dec 17, 2026",
+      "blurb": "Domain-specific workflows need decisions that reflect their own categories and criteria. Financial news, for example, can describe an earnings surprise, a...",
+      "tags": [
+        "Agentic AI / Generative AI",
+        "Data Science",
+        "Financial Services",
+        "Tutorial"
+      ],
+      "author": "Lavinia Ghita"
+    },
+    {
+      "title": "Flexible Floating Point Precision and Analysis in CCCL",
+      "url": "https://developer.nvidia.com/blog/flexible-floating-point-precision-and-analysis-in-cccl/",
+      "domain": "developer.nvidia.com",
+      "source_title": "NVIDIA Technical Blog",
+      "source_url": "https://developer.nvidia.com/blog/",
+      "source_slug": "nvidia-technical-blog",
+      "date": "2026-12-17",
+      "date_display": "Dec 17, 2026",
+      "blurb": "Choosing floating-point precision means balancing numerical accuracy and performance. But what if float isn’t precise enough, native double limits...",
+      "tags": [
+        "Developer Tools & Techniques",
+        "Accelerated Computing Libraries",
+        "CUDA",
+        "RTX AI"
+      ],
+      "author": "Daniel Rodriguez"
+    },
+    {
+      "title": "Ground Agents in Business Context with NVIDIA Auto-Ontology",
+      "url": "https://developer.nvidia.com/blog/ground-agents-in-business-context-with-nvidia-auto-ontology/",
+      "domain": "developer.nvidia.com",
+      "source_title": "NVIDIA Technical Blog",
+      "source_url": "https://developer.nvidia.com/blog/",
+      "source_slug": "nvidia-technical-blog",
+      "date": "2026-12-17",
+      "date_display": "Dec 17, 2026",
+      "blurb": "An analytics agent can combine data from finance, sales, and operations and still misjudge whether your business is on track to meet its goals. It needs the...",
+      "tags": [
+        "Agentic AI / Generative AI",
+        "Data Science",
+        "Developer Tools & Techniques",
+        "AI Agent"
+      ],
+      "author": "Cameron Afzal"
+    },
+    {
+      "title": "Controlling and Tracing Durable Simulation Agents with OpenShell and NVIDIA NeMo Relay",
+      "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay/",
+      "domain": "developer.nvidia.com",
+      "source_title": "NVIDIA Technical Blog",
+      "source_url": "https://developer.nvidia.com/blog/",
+      "source_slug": "nvidia-technical-blog",
+      "date": "2026-12-17",
+      "date_display": "Dec 17, 2026",
+      "blurb": "Physical AI and simulation agents can run for hours or days. Consider an agent building a simulated warehouse packing cell. It writes code to arrange equipment,...",
+      "tags": [
+        "Agentic AI / Generative AI",
+        "Simulation / Modeling / Design",
+        "AI Agent",
+        "Isaac Sim"
+      ],
+      "author": "William Markito Oliveira"
+    },
+    {
+      "title": "Cut Diffusion Model Latency on RTX GPUs with Torch-TensorRT-RTX",
+      "url": "https://developer.nvidia.com/blog/cut-diffusion-model-latency-on-rtx-gpus-with-torch-tensorrt-rtx/",
+      "domain": "developer.nvidia.com",
+      "source_title": "NVIDIA Technical Blog",
+      "source_url": "https://developer.nvidia.com/blog/",
+      "source_slug": "nvidia-technical-blog",
+      "date": "2026-12-17",
+      "date_display": "Dec 17, 2026",
+      "blurb": "Diffusion models power many generative visual AI applications, including text-to-image, image editing, and video restoration. When a diffusion workload runs on...",
+      "tags": [
+        "Agentic AI / Generative AI",
+        "Developer Tools & Techniques",
+        "Edge Computing",
+        "AI Agent"
+      ],
+      "author": "Victor Stone"
+    },
+    {
+      "title": "Build Your Next AI Project Using Open Models on NVIDIA Jetson",
+      "url": "https://developer.nvidia.com/blog/build-your-next-ai-project-using-open-models-on-nvidia-jetson/",
+      "domain": "developer.nvidia.com",
+      "source_title": "NVIDIA Technical Blog",
+      "source_url": "https://developer.nvidia.com/blog/",
+      "source_slug": "nvidia-technical-blog",
+      "date": "2026-12-16",
+      "date_display": "Dec 16, 2026",
+      "blurb": "Turn a camera into an assistant that understands your workspace, give a robot a conversational interface, or build a video monitor that detects events and...",
+      "tags": [
+        "Agentic AI / Generative AI",
+        "Edge Computing",
+        "Agent Skill",
+        "AI Agent"
+      ],
+      "author": "Aditya Sahu"
+    },
+    {
+      "title": "Scaling Data Processing for Agentic Workloads with NVIDIA Reference Architecture",
+      "url": "https://developer.nvidia.com/blog/scaling-data-processing-for-agentic-workloads-with-nvidia-reference-architecture/",
+      "domain": "developer.nvidia.com",
+      "source_title": "NVIDIA Technical Blog",
+      "source_url": "https://developer.nvidia.com/blog/",
+      "source_slug": "nvidia-technical-blog",
+      "date": "2026-12-01",
+      "date_display": "Dec 1, 2026",
+      "blurb": "To do useful work, AI agents need access to company knowledge and the tools to act on it. Proprietary data distributed across enterprise applications,...",
+      "tags": [
+        "Data Center / Cloud",
+        "Data Science",
+        "Developer Tools & Techniques",
+        "Top Stories"
+      ],
+      "author": "Hiral Jasani"
+    },
+    {
+      "title": "The Endgame of SRE",
+      "url": "https://tobert.github.io/post/2026-07-13-endgame-of-sre-rust.html",
+      "domain": "tobert.github.io",
+      "source_title": "Amy Tobey (tobert)",
+      "source_url": "https://tobert.github.io/",
+      "source_slug": "amy-tobey-tobert",
+      "date": "2026-07-13",
+      "date_display": "Jul 13, 2026",
+      "blurb": "The Endgame of SRE port to Rust from RPGMaker",
+      "tags": [],
+      "author": "Amy Tobey"
+    },
+    {
+      "title": "A Breakdown of Amy's User Prompt",
+      "url": "https://tobert.github.io/post/2026-04-12-amys-user-prompt.html",
+      "domain": "tobert.github.io",
+      "source_title": "Amy Tobey (tobert)",
+      "source_url": "https://tobert.github.io/",
+      "source_slug": "amy-tobey-tobert",
+      "date": "2026-04-12",
+      "date_display": "Apr 12, 2026",
+      "blurb": "A breakdown of the user-level prompt I use with Claude Code, covering cybernetics, kaizen, TDD, and mechanical sympathy.",
+      "tags": [],
+      "author": "Amy Tobey"
+    },
+    {
+      "title": "Building kaish",
+      "url": "https://tobert.github.io/post/2026-02-12-building-kaish.html",
+      "domain": "tobert.github.io",
+      "source_title": "Amy Tobey (tobert)",
+      "source_url": "https://tobert.github.io/",
+      "source_slug": "amy-tobey-tobert",
+      "date": "2026-02-12",
+      "date_display": "Feb 12, 2026",
+      "blurb": "Looking back at building a shell for agents. 217 commits, 109 Claude sessions, and the messy reality of human-agent collaboration.",
+      "tags": [],
+      "author": "Amy Tobey"
+    },
+    {
+      "title": "Building sshwarma",
+      "url": "https://tobert.github.io/post/2025-12-30-building-sshwarma.html",
+      "domain": "tobert.github.io",
+      "source_title": "Amy Tobey (tobert)",
+      "source_url": "https://tobert.github.io/",
+      "source_slug": "amy-tobey-tobert",
+      "date": "2025-12-30",
+      "date_display": "Dec 30, 2025",
+      "blurb": "How a rambling prompt became 15,000 lines of Rust and Lua in six days.",
+      "tags": [],
+      "author": "Amy Tobey"
+    },
+    {
+      "title": "No Graphics API",
+      "url": "https://sebastianaaltonen.com/blog/no-graphics-api/",
+      "domain": "sebastianaaltonen.com",
+      "source_title": "Sebastian Aaltonen",
+      "source_url": "https://www.sebastianaaltonen.com/",
+      "source_slug": "sebastian-aaltonen",
+      "date": "2025-12-16",
+      "date_display": "Dec 16, 2025",
+      "blurb": "Graphics APIs and shader languages have significantly increased in complexity over the past decade. It’s time to start discussing how to strip down the abstractions to simplify development, improve performance, and prepare for future GPU…",
+      "tags": []
+    },
+    {
+      "title": "TL;DR: Bevy Windows Wsl2",
+      "url": "https://tobert.github.io/tldr/bevy-windows-wsl2.html",
+      "domain": "tobert.github.io",
+      "source_title": "Amy Tobey (tobert)",
+      "source_url": "https://tobert.github.io/",
+      "source_slug": "amy-tobey-tobert",
+      "date": "2025-09-07",
+      "date_display": "Sep 7, 2025",
+      "blurb": "TL;DR: Bevy Windows Wsl2",
+      "tags": [],
+      "author": "Amy Tobey"
+    },
+    {
+      "title": "TL;DR: Btrfs Swapfile Setup",
+      "url": "https://tobert.github.io/tldr/btrfs-swapfile-setup.html",
+      "domain": "tobert.github.io",
+      "source_title": "Amy Tobey (tobert)",
+      "source_url": "https://tobert.github.io/",
+      "source_slug": "amy-tobey-tobert",
+      "date": "2022-01-02",
+      "date_display": "Jan 2, 2022",
+      "blurb": "TL;DR: Btrfs Swapfile Setup",
+      "tags": [],
+      "author": "Amy Tobey"
+    },
+    {
+      "title": "TL;DR: Cassandra Java Huge Pages",
+      "url": "https://tobert.github.io/tldr/cassandra-java-huge-pages.html",
+      "domain": "tobert.github.io",
+      "source_title": "Amy Tobey (tobert)",
+      "source_url": "https://tobert.github.io/",
+      "source_slug": "amy-tobey-tobert",
+      "date": "2015-02-03",
+      "date_display": "Feb 3, 2015",
+      "blurb": "TL;DR: Cassandra Java Huge Pages",
+      "tags": [],
+      "author": "Amy Tobey"
+    },
+    {
+      "title": "ioping",
+      "url": "https://tobert.github.io/post/2015-01-22-ioping.html",
+      "domain": "tobert.github.io",
+      "source_title": "Amy Tobey (tobert)",
+      "source_url": "https://tobert.github.io/",
+      "source_slug": "amy-tobey-tobert",
+      "date": "2015-01-23",
+      "date_display": "Jan 23, 2015",
+      "blurb": "using ioping to observe storage latency",
+      "tags": [],
+      "author": "Amy Tobey"
+    }
+  ]
+}
