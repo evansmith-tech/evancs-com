@@ -1,6 +1,7 @@
 name: Storage and Stuff
 title: Storage and Stuff
 url: https://evancs.com
+baseurl: ""
 description: Human Written Blogs and (possibly ai-assisted) reposts about computer storage, programming, and other topics.
 
 permalink: /:year/:month/:day/:title/
