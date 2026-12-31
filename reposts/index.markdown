@@ -31,9 +31,8 @@ I only put stuff here if I've read it - so it might be a little sparse (2026).
 
 ### Papers & Digital Resources
 
-* [Dremel Paper](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36632.pdf)
-    - Databases are the primary consumers of storage, so understanding how they query data helps engineers optimize the underlying physical layout for columnar access.
-	- Fun paper. Databases tend to be the major consumer of storage in cloud, and also their good papers tend to be (in my opinion), a decent window into how storage, networking, user expectations, and databases concepts comingle with each other. I think its good to have an idea of what the database customer is trying to solve, especially when you rarely get a chance to use the product you yourself create.
+* [Paper of the Week Club](/paper-of-the-week-club/)
+    - A weekly log of papers and chapters I've read, dropping every Saturday.
 * [CMU Database Group Youtube](https://www.youtube.com/@CMUDatabaseGroup/videos)
     - High-quality lectures on modern storage trends like NVMe-optimization and persistent memory integration.
 * [FIO Output Explained](https://tobert.github.io/post/2014-04-17-fio-output-explained.html)
